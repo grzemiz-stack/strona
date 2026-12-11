@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kontakt – SAR-BUD Michał Sarnecki | Firma Budowlana Śrem</title>
-  <meta name="description" content="Skontaktuj się z firmą SAR-BUD Michał Sarnecki – Michał Sarnecki. Telefon, e-mail i lokalizacja. Działamy w Śremie, Gostyniu i Środzie Wielkopolskiej." />
-  <meta name="keywords" content="kontakt firma budowlana Śrem, Michał Sarnecki telefon, firma budowlana Śrem adres, wycena budowlana Śrem" />
+  <title>Kontakt i wycena prac budowlanych – Śrem | SAR-BUD</title>
+  <meta name="description" content="Kontakt z SAR-BUD Michał Sarnecki w Manieczkach. Wycena prac budowlanych w Śremie, Kościanie, Poznaniu i okolicach." />
+  
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
@@ -247,13 +247,18 @@
     .agentro-credit a { color: rgba(201,168,76,0.55); text-decoration: none; transition: color 0.2s; }
     .agentro-credit a:hover { color: var(--gold); }
   </style>
+<link rel="canonical" href="https://www.sar-bud.eu/kontakt.html" />
+<meta property="og:title" content="Kontakt i wycena prac budowlanych – Śrem | SAR-BUD" />
+<meta property="og:description" content="Kontakt z SAR-BUD Michał Sarnecki w Manieczkach. Wycena prac budowlanych w Śremie, Kościanie, Poznaniu i okolicach." />
+<meta property="og:url" content="https://www.sar-bud.eu/kontakt.html" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","url":"https://www.sar-bud.eu/kontakt.html","name":"Kontakt i wycena prac budowlanych – Śrem | SAR-BUD","about":{"@id":"https://www.sar-bud.eu/#firma"}}</script>
 </head>
 <body>
 
   <nav>
-    <a href="index.html" class="nav-logo">SAR-BUD <span>Sarnecki</span></a>
+    <a href="/" class="nav-logo">SAR-BUD <span>Sarnecki</span></a>
     <ul class="nav-links">
-      <li><a href="index.html">Strona główna</a></li>
+      <li><a href="/">Strona główna</a></li>
       <li><a href="realizacje.html">Realizacje</a></li>
       <li><a href="uslugi.html">Usługi</a></li>
       <li><a href="kontakt.html" class="active">Kontakt</a></li>
@@ -320,7 +325,7 @@
     <div class="form-header">
       <p class="page-tag">Napisz do nas</p>
       <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.2rem,4vw,3.5rem); letter-spacing:0.04em; line-height:1; color:var(--white);">Wycena projektu</h2>
-      <p style="margin-top:16px; font-size:0.95rem; font-weight:300; color:var(--muted); line-height:1.7;">Opisz krótko czego potrzebujesz – skontaktujemy się i omówimy szczegóły.</p>
+      <p style="margin-top:16px; font-size:0.95rem; font-weight:300; color:var(--muted); line-height:1.7;">Uzupełnij dane, a następnie otwórz przygotowaną wiadomość w swoim programie pocztowym. Możesz również zadzwonić lub napisać bezpośrednio na sarna257@wp.pl.</p>
     </div>
     <div class="form-grid">
       <div class="form-group">
@@ -351,8 +356,8 @@
         <textarea class="form-textarea" id="wiadomosc" placeholder="Opisz krótko swój projekt – lokalizacja, zakres prac, orientacyjny termin..."></textarea>
       </div>
     </div>
-    <button class="btn-primary" onclick="sendForm()">Wyślij zapytanie →</button>
-    <div class="success-msg" id="successMsg">✓ Wiadomość wysłana! Odezwiemy się w ciągu 24 godzin.</div>
+    <button class="btn-primary" onclick="sendForm()">Otwórz wiadomość e-mail →</button>
+    <div class="success-msg" id="successMsg">Przygotowano wiadomość w programie pocztowym. Wyślij ją samodzielnie. Jeśli program się nie otworzył, napisz na sarna257@wp.pl lub zadzwoń: 693 839 952.</div>
   </section>
 
   <!-- HOURS -->
@@ -380,7 +385,7 @@
       <div class="footer-tagline">SAR-BUD Michał Sarnecki · Manieczki k. Śremu</div>
     </div>
     <ul class="footer-nav">
-      <li><a href="index.html">Strona główna</a></li>
+      <li><a href="/">Strona główna</a></li>
       <li><a href="realizacje.html">Realizacje</a></li>
       <li><a href="uslugi.html">Usługi</a></li>
       <li><a href="kontakt.html">Kontakt</a></li>
@@ -391,14 +396,14 @@
 
   <script>
     function sendForm() {
-      const imie = document.getElementById('imie').value.trim();
-      const tel = document.getElementById('tel').value.trim();
-      if (!imie || !tel) {
-        alert('Proszę podać imię i numer telefonu.');
+      const get = id => document.getElementById(id).value.trim();
+      if (!get('imie') || !get('tel') || !get('wiadomosc')) {
+        alert('Podaj imię, telefon i opis projektu.');
         return;
       }
+      const body = ['Imię: '+get('imie'),'Telefon: '+get('tel'),'E-mail: '+get('email'),'Usługa: '+get('usluga'),'','Opis projektu:',get('wiadomosc')].join('\n');
+      window.location.href = 'mailto:sarna257@wp.pl?subject='+encodeURIComponent('Zapytanie ofertowe SAR-BUD')+'&body='+encodeURIComponent(body);
       document.getElementById('successMsg').style.display = 'block';
-      // Tu możesz podpiąć np. Formspree lub własne API
     }
   </script>
 </body>
