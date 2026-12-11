@@ -325,7 +325,7 @@
     <div class="form-header">
       <p class="page-tag">Napisz do nas</p>
       <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.2rem,4vw,3.5rem); letter-spacing:0.04em; line-height:1; color:var(--white);">Wycena projektu</h2>
-      <p style="margin-top:16px; font-size:0.95rem; font-weight:300; color:var(--muted); line-height:1.7;">Opisz krótko czego potrzebujesz – skontaktujemy się i omówimy szczegóły.</p>
+      <p style="margin-top:16px; font-size:0.95rem; font-weight:300; color:var(--muted); line-height:1.7;">Uzupełnij dane, a następnie otwórz przygotowaną wiadomość w swoim programie pocztowym. Możesz również zadzwonić lub napisać bezpośrednio na sarna257@wp.pl.</p>
     </div>
     <div class="form-grid">
       <div class="form-group">
@@ -356,8 +356,8 @@
         <textarea class="form-textarea" id="wiadomosc" placeholder="Opisz krótko swój projekt – lokalizacja, zakres prac, orientacyjny termin..."></textarea>
       </div>
     </div>
-    <button class="btn-primary" onclick="sendForm()">Wyślij zapytanie →</button>
-    <div class="success-msg" id="successMsg">✓ Wiadomość wysłana! Odezwiemy się w ciągu 24 godzin.</div>
+    <button class="btn-primary" onclick="sendForm()">Otwórz wiadomość e-mail →</button>
+    <div class="success-msg" id="successMsg">Przygotowano wiadomość w programie pocztowym. Wyślij ją samodzielnie. Jeśli program się nie otworzył, napisz na sarna257@wp.pl lub zadzwoń: 693 839 952.</div>
   </section>
 
   <!-- HOURS -->
@@ -396,14 +396,14 @@
 
   <script>
     function sendForm() {
-      const imie = document.getElementById('imie').value.trim();
-      const tel = document.getElementById('tel').value.trim();
-      if (!imie || !tel) {
-        alert('Proszę podać imię i numer telefonu.');
+      const get = id => document.getElementById(id).value.trim();
+      if (!get('imie') || !get('tel') || !get('wiadomosc')) {
+        alert('Podaj imię, telefon i opis projektu.');
         return;
       }
+      const body = ['Imię: '+get('imie'),'Telefon: '+get('tel'),'E-mail: '+get('email'),'Usługa: '+get('usluga'),'','Opis projektu:',get('wiadomosc')].join('\n');
+      window.location.href = 'mailto:sarna257@wp.pl?subject='+encodeURIComponent('Zapytanie ofertowe SAR-BUD')+'&body='+encodeURIComponent(body);
       document.getElementById('successMsg').style.display = 'block';
-      // Tu możesz podpiąć np. Formspree lub własne API
     }
   </script>
 </body>
