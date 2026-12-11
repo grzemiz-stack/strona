@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wykończenia wnętrz – Śrem i okolice | SAR-BUD</title><meta name="description" content="Tynki, płytki, podłogi, malowanie i zabudowy GK. SAR-BUD – Śrem, Kościan, Poznań i okolice."><link rel="canonical" href="https://www.sar-bud.eu/wykonczenia-wnetrz.html"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet"><style>
+    :root {
+      --black: #0a0a0a; --dark: #111318; --panel: #16191f; --steel: #1e2229;
+      --gold: #c9a84c; --gold-light: #e0be7a; --white: #f5f3ef; --muted: #8a8f99;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 72px; background: rgba(10,10,10,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(201,168,76,0.15); }
+    .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.12em; color: var(--white); text-decoration: none; }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+    .page-hero { padding: 160px 48px 80px; background: var(--dark); border-bottom: 1px solid rgba(201,168,76,0.1); position: relative; overflow: hidden; }
+    .page-hero::after { content: 'USŁUGI'; position: absolute; right: -20px; bottom: -20px; font-family: 'Bebas Neue', sans-serif; font-size: 14rem; letter-spacing: -0.04em; color: rgba(201,168,76,0.04); pointer-events: none; line-height: 1; }
+    .page-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .page-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 7vw, 7rem); letter-spacing: 0.03em; line-height: 0.95; }
+    .page-sub { margin-top: 20px; max-width: 520px; font-size: 1rem; font-weight: 300; line-height: 1.8; color: var(--muted); }
+
+    /* SERVICES */
+    .services { padding: 100px 48px; }
+
+    .service-block {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 60px 0;
+      position: relative;
+    }
+
+    .service-block:first-child { padding-top: 0; }
+    .service-block:last-child { border-bottom: none; }
+
+    .service-block-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      color: rgba(201,168,76,0.12);
+      line-height: 1;
+      letter-spacing: 0.05em;
+      padding-right: 40px;
+    }
+
+    .service-block-content {}
+
+    .service-block-icon { font-size: 2rem; margin-bottom: 16px; }
+
+    .service-block-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .service-block-desc {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 28px;
+    }
+
+    .service-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .service-list li {
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.2);
+      color: var(--gold-light);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+    }
+
+    /* WHY US */
+    .why { background: var(--panel); padding: 100px 48px; border-top: 1px solid rgba(201,168,76,0.08); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      margin-top: 60px;
+    }
+
+    .why-card {
+      background: var(--steel);
+      padding: 40px 32px;
+      border-top: 3px solid transparent;
+      transition: border-color 0.3s;
+    }
+
+    .why-card:hover { border-color: var(--gold); }
+
+    .why-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+
+    .why-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .why-desc { font-size: 0.88rem; font-weight: 300; line-height: 1.7; color: var(--muted); }
+
+    /* CTA */
+    .cta-band { background: var(--gold); padding: 80px 48px; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+    .cta-band-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem, 4vw, 3.5rem); color: var(--black); letter-spacing: 0.04em; line-height: 1; }
+    .cta-band-sub { margin-top: 8px; font-size: 0.95rem; color: rgba(10,10,10,0.65); }
+    .btn-dark { display: inline-flex; align-items: center; gap: 10px; background: var(--black); color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; padding: 18px 40px; text-decoration: none; white-space: nowrap; transition: background 0.2s; }
+    .btn-dark:hover { background: #1a1a1a; }
+
+    footer { background: var(--black); border-top: 1px solid rgba(201,168,76,0.1); padding: 48px 48px 32px; display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; }
+    .footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.12em; }
+    .footer-brand span { color: var(--gold); }
+    .footer-tagline { margin-top: 8px; font-size: 0.8rem; color: var(--muted); letter-spacing: 0.1em; }
+    .footer-nav { display: flex; gap: 32px; list-style: none; }
+    .footer-nav a { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-nav a:hover { color: var(--gold); }
+    .footer-bottom { padding-top: 24px; margin-top: 24px; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; font-size: 0.75rem; color: rgba(138,143,153,0.6); letter-spacing: 0.08em; }
+
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { gap: 20px; }
+      .page-hero, .services, .why { padding-left: 24px; padding-right: 24px; }
+      .service-block { grid-template-columns: 1fr; }
+      .service-block-num { font-size: 3rem; padding-right: 0; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .cta-band { flex-direction: column; padding: 60px 24px; }
+      footer { flex-direction: column; gap: 20px; padding: 40px 24px 24px; }
+      .footer-nav { flex-wrap: wrap; gap: 16px; }
+    }
+    @media (max-width: 600px) {
+      .why-grid { grid-template-columns: 1fr; }
+    }
+      .agentro-credit { background: var(--black); text-align: center; padding: 10px 48px 18px; font-size: 0.7rem; color: rgba(138,143,153,0.45); letter-spacing: 0.06em; }
+    .agentro-credit a { color: rgba(201,168,76,0.55); text-decoration: none; transition: color 0.2s; }
+    .agentro-credit a:hover { color: var(--gold); }
+  </style><style>.detail{max-width:1120px;margin:auto;padding:64px clamp(24px,5vw,64px);line-height:1.8}.detail h2{font-family:'Bebas Neue',sans-serif;font-size:2rem;margin:32px 0 16px}.detail p{color:#c6c8cc;margin:12px 0}.detail a{color:var(--gold-light)}.detail details{border-bottom:1px solid #444;padding:18px 0}.detail summary{cursor:pointer;font-weight:600}.detail ul{padding-left:22px}@media(max-width:600px){nav{height:auto;min-height:72px;flex-wrap:wrap;padding:12px 16px;gap:8px}.nav-links{gap:12px;flex-wrap:wrap}.nav-links a{font-size:.72rem}}</style><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Wykończenia wnętrz","description":"Tynki, płytki, podłogi, malowanie i zabudowy GK.","provider":{"@id":"https://www.sar-bud.eu/#firma"},"areaServed":["Śrem","Kościan","Poznań","Manieczki"],"url":"https://www.sar-bud.eu/wykonczenia-wnetrz.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy można zlecić wykończenie pojedynczego pomieszczenia?","acceptedAnswer":{"@type":"Answer","text":"Zakres konkretnego pomieszczenia można przedstawić do indywidualnej wyceny."}},{"@type":"Question","name":"Co wpływa na koszt wykończenia?","acceptedAnswer":{"@type":"Answer","text":"Metraż, stan podłoża, rodzaj materiałów i liczba prac przygotowawczych."}},{"@type":"Question","name":"Czy wykonujecie zabudowy GK?","acceptedAnswer":{"@type":"Answer","text":"Tak, oferta obejmuje zabudowy gipsowo-kartonowe i sufity podwieszane."}}]}]}</script></head><body><nav>
+    <a href="/" class="nav-logo">SAR-BUD <span>Sarnecki</span></a>
+    <ul class="nav-links">
+      <li><a href="/">Strona główna</a></li>
+      <li><a href="realizacje.html">Realizacje</a></li>
+      <li><a href="uslugi.html" class="active">Usługi</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+  </nav><main><header class="page-hero"><p class="page-tag">SAR-BUD · Śrem i okolice</p><h1 class="page-title">Wykończenia wnętrz</h1><p class="page-sub">Tynki, płytki, podłogi, malowanie i zabudowy GK.</p></header><article class="detail"><p><a href="/">Strona główna</a> / <a href="uslugi.html">Usługi</a> / Wykończenia wnętrz</p><h2>Zakres prac</h2><p>Oferta obejmuje wykończenia nowych i modernizowanych domów oraz mieszkań. SAR-BUD wykonuje tynki gipsowe i cementowo-wapienne, układa płytki, gres i podłogi, maluje oraz wykonuje sufity podwieszane i zabudowy gipsowo-kartonowe.</p><h2>Obszar działania</h2><p>SAR-BUD z Manieczek realizuje prace w Śremie, Kościanie, Poznaniu i okolicach do 50 km od siedziby.</p><h2>Najczęściej zadawane pytania</h2><details><summary>Czy można zlecić wykończenie pojedynczego pomieszczenia?</summary><p>Zakres konkretnego pomieszczenia można przedstawić do indywidualnej wyceny.</p></details><details><summary>Co wpływa na koszt wykończenia?</summary><p>Metraż, stan podłoża, rodzaj materiałów i liczba prac przygotowawczych.</p></details><details><summary>Czy wykonujecie zabudowy GK?</summary><p>Tak, oferta obejmuje zabudowy gipsowo-kartonowe i sufity podwieszane.</p></details><h2>Pozostałe usługi</h2><ul><li><a href="budowa-domow.html">Budowa domów – stan surowy otwarty</a></li><li><a href="stan-surowy-zamkniety.html">Stan surowy zamknięty</a></li><li><a href="elewacje-ocieplenia.html">Elewacje i ocieplenia</a></li><li><a href="kostka-brukowa.html">Układanie kostki brukowej</a></li><li><a href="ogrodzenia.html">Budowa ogrodzeń</a></li></ul><p><a href="realizacje.html">Zobacz realizacje SAR-BUD</a></p></article><div class="cta-band"><div><h2 class="cta-band-title">Zapytaj o wycenę</h2><p class="cta-band-sub">Omów zakres prac i termin realizacji.</p></div><a class="btn-dark" href="tel:+48693839952">693 839 952</a><a class="btn-dark" href="kontakt.html">Kontakt</a></div></main>  <footer>
+    <div>
+      <div class="footer-brand">SAR-BUD <span>Sarnecki</span></div>
+      <div class="footer-tagline">SAR-BUD Michał Sarnecki · Manieczki k. Śremu</div>
+    </div>
+    <ul class="footer-nav">
+      <li><a href="/">Strona główna</a></li>
+      <li><a href="realizacje.html">Realizacje</a></li>
+      <li><a href="uslugi.html">Usługi</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+  </footer>
+  <div class="footer-bottom">© 2025 SAR-BUD Michał Sarnecki · Manieczki, Śrem · Wszystkie prawa zastrzeżone</div>
+  <div class="agentro-credit">Strona stworzona przez <a href="https://agentro.pl" target="_blank" rel="noopener">Agentro.pl</a></div>
+
+</body></html>
