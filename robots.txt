@@ -3,4 +3,4 @@ Allow: /
 
 
 # Sitemap
-Sitemap: https://www.sar-bud.eu/sitemap.xml
+Sitemap: https://www.sar-bud.eu/sitemap.txt
