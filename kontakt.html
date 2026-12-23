@@ -6,9 +6,9 @@
   <title>Kontakt i wycena prac budowlanych – Śrem | SAR-BUD</title>
   <meta name="description" content="Kontakt z SAR-BUD Michał Sarnecki w Manieczkach. Wycena prac budowlanych w Śremie, Kościanie, Poznaniu i okolicach." />
   
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  
+  
+  
   <style>
     :root {
       --black: #0a0a0a; --dark: #111318; --panel: #16191f; --steel: #1e2229;
@@ -252,6 +252,7 @@
 <meta property="og:description" content="Kontakt z SAR-BUD Michał Sarnecki w Manieczkach. Wycena prac budowlanych w Śremie, Kościanie, Poznaniu i okolicach." />
 <meta property="og:url" content="https://www.sar-bud.eu/kontakt.html" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","url":"https://www.sar-bud.eu/kontakt.html","name":"Kontakt i wycena prac budowlanych – Śrem | SAR-BUD","about":{"@id":"https://www.sar-bud.eu/#firma"}}</script>
+<link rel="stylesheet" href="/sar-local.css">
 </head>
 <body>
 
@@ -301,23 +302,7 @@
       </div>
     </div>
 
-    <div class="contact-map">
-      <!-- 
-        WAŻNE: Zastąp poniższy src swoim linkiem Google Maps Embed dla adresu siedziby.
-        Jak to zrobić:
-        1. Wejdź na maps.google.com
-        2. Znajdź swoją lokalizację (np. "Śrem, Polska")
-        3. Kliknij Udostępnij → Umieść mapę
-        4. Skopiuj kod <iframe> i wklej tutaj
-      -->
-      <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2451.0!2d17.1234!3d52.0123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47008d!2sManieczki%2C+Polska!5e0!3m2!1spl!2spl!4v1700000000000&q=Manieczki+Osiedle+Słowiańskie+102"
-        allowfullscreen=""
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        title="SAR-BUD Michał Sarnecki – Manieczki, Osiedle Słowiańskie 102">
-      </iframe>
-    </div>
+    <div class="contact-map"><div class="sar-map-info"><strong>Manieczki koło Śremu</strong><span>Osiedle Słowiańskie 102<br>63-112 Manieczki</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Osiedle%20S%C5%82owia%C5%84skie%20102%2C%2063-112%20Manieczki" rel="noopener noreferrer" target="_blank">Otwórz w Mapach Google ↗</a></div></div>
   </div>
 
   <!-- FORM -->
@@ -356,6 +341,7 @@
         <textarea class="form-textarea" id="wiadomosc" placeholder="Opisz krótko swój projekt – lokalizacja, zakres prac, orientacyjny termin..."></textarea>
       </div>
     </div>
+    <p class="sar-privacy">Dane posłużą do odpowiedzi na zapytanie. Wiadomość wyślesz w swoim programie pocztowym. <a href="/prywatnosc.html">Jak przetwarzamy dane?</a></p>
     <button class="btn-primary" onclick="sendForm()">Otwórz wiadomość e-mail →</button>
     <div class="success-msg" id="successMsg">Przygotowano wiadomość w programie pocztowym. Wyślij ją samodzielnie. Jeśli program się nie otworzył, napisz na sarna257@wp.pl lub zadzwoń: 693 839 952.</div>
   </section>
@@ -385,6 +371,7 @@
       <div class="footer-tagline">SAR-BUD Michał Sarnecki · Manieczki k. Śremu</div>
     </div>
     <ul class="footer-nav">
+      <li><a href="/prywatnosc.html">Prywatność i cookies</a></li>
       <li><a href="/">Strona główna</a></li>
       <li><a href="realizacje.html">Realizacje</a></li>
       <li><a href="uslugi.html">Usługi</a></li>
