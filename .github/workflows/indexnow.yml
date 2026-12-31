@@ -1,0 +1,114 @@
+name: IndexNow SAR-BUD
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+      - 'sitemap.xml'
+      - 'sitemap.txt'
+      - 'e049a5ccafa50e4b8c1a4d19e7d3c8ed.txt'
+      - '.github/workflows/indexnow.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sar-bud-indexnow
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Notify IndexNow after Pages publishes the changed content
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, time
+          from pathlib import Path
+          from urllib.parse import urlparse
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError
+
+          host = "www.sar-bud.eu"
+          base = "https://" + host + "/"
+          key = "e049a5ccafa50e4b8c1a4d19e7d3c8ed"
+          key_url = base + key + ".txt"
+
+          urls = []
+          for text in Path("sitemap.txt").read_text().splitlines():
+              url = text.strip()
+              if not url:
+                  continue
+              p = urlparse(url)
+              if p.scheme != "https" or p.netloc != host or p.query or p.fragment:
+                  raise SystemExit("Unexpected sitemap URL: " + url)
+              filename = p.path.lstrip("/") or "index.html"
+              if not filename.endswith(".html") or "/" in filename or not Path(filename).is_file():
+                  raise SystemExit("Unexpected sitemap file: " + filename)
+              urls.append((url, filename))
+
+          before = os.environ.get("BEFORE", "")
+          if os.environ.get("EVENT") == "push" and before and set(before) != {"0"}:
+              files = subprocess.check_output(
+                  ["git", "diff", "--name-only", before, "HEAD"], text=True
+              ).splitlines()
+              selected = [(url, name) for url, name in urls if name in files]
+              if key + ".txt" in files or "sitemap.txt" in files or "sitemap.xml" in files:
+                  selected = urls
+          else:
+              selected = urls
+
+          if not selected:
+              print("No changed indexable pages.")
+              raise SystemExit(0)
+
+          def read_live(url):
+              request = Request(url + "?sar_indexnow_check=" + str(time.time_ns()), headers={
+                  "User-Agent": "SAR-BUD deployment verification",
+                  "Cache-Control": "no-cache",
+                  "Accept-Encoding": "identity"
+              })
+              with urlopen(request, timeout=12) as result:
+                  return result.read()
+
+          # Do not notify before GitHub Pages actually serves the published content.
+          for attempt in range(20):
+              try:
+                  ready = read_live(key_url).strip() == key.encode()
+                  if ready:
+                      ready = all(read_live(url) == Path(filename).read_bytes()
+                                  for url, filename in selected)
+                  if ready:
+                      break
+              except (OSError, HTTPError):
+                  pass
+              print("Waiting for Pages deployment:", attempt + 1, flush=True)
+              time.sleep(20)
+          else:
+              raise SystemExit("The new deployment could not be verified; no URLs submitted.")
+
+          body = json.dumps({
+              "host": host,
+              "key": key,
+              "keyLocation": key_url,
+              "urlList": [url for url, _ in selected]
+          }).encode()
+          request = Request("https://api.indexnow.org/indexnow", data=body, headers={
+              "Content-Type": "application/json; charset=utf-8",
+              "User-Agent": "SAR-BUD IndexNow"
+          }, method="POST")
+          with urlopen(request, timeout=30) as response:
+              if response.status not in (200, 202):
+                  raise SystemExit("Unexpected IndexNow response: " + str(response.status))
+              print("IndexNow accepted", len(selected), "URLs, HTTP", response.status)
+          PY
