@@ -659,13 +659,16 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sar-bud.eu/#website","url":"https://www.sar-bud.eu/","name":"SAR-BUD Michał Sarnecki","inLanguage":"pl-PL","publisher":{"@id":"https://www.sar-bud.eu/#firma"}},{"@type":"WebPage","@id":"https://www.sar-bud.eu/#webpage","url":"https://www.sar-bud.eu/","name":"Firma budowlana Śrem i Kościan – budowa domów | SAR-BUD","description":"SAR-BUD Michał Sarnecki z Manieczek: budowa domów, stany surowe, wykończenia i prace zewnętrzne. Śrem, Kościan, Poznań i okolice.","inLanguage":"pl-PL","isPartOf":{"@id":"https://www.sar-bud.eu/#website"},"about":{"@id":"https://www.sar-bud.eu/#firma"}}]}</script>
+<link rel="stylesheet" href="/sar-mobile.css?v=1">
+<script defer src="/sar-mobile.js?v=1"></script>
 </head>
 <body>
 
   <!-- NAV -->
-  <nav>
+  <nav class="sar-nav" aria-label="Menu główne">
     <a href="/" class="nav-logo">SAR-BUD <span>Sarnecki</span></a>
-    <ul class="nav-links">
+    <button class="sar-menu-toggle" type="button" aria-label="Otwórz menu" aria-controls="sar-main-menu" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+    <ul class="nav-links" id="sar-main-menu">
       <li><a href="/">Strona główna</a></li>
       <li><a href="realizacje.html">Realizacje</a></li>
       <li><a href="uslugi.html">Usługi</a></li>
